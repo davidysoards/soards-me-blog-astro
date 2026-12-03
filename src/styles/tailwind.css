@@ -225,8 +225,6 @@
 		content: '//// ' attr(data-language);
 		@apply absolute top-2 left-5.5;
 		font: 500 11px var(--font-mono);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		color: var(--red-11);
 	}
 	.prose-c figure {

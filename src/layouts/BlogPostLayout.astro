@@ -27,7 +27,7 @@ const { title, subtitle, description, pubDate, updatedDate, heroImage, tags, pre
 				]}
 			>
 				<div class="@container flex flex-col">
-					<div class="font-mono text-xs font-medium tracking-wider text-mute uppercase">
+					<div class="font-mono text-xs font-medium text-mute lowercase">
 						<span class="text-accent-text">////</span> Feature{' '}
 						{tags?.[0] && <> &nbsp;/&nbsp; {tags[0]}</>}
 					</div>
@@ -43,7 +43,7 @@ const { title, subtitle, description, pubDate, updatedDate, heroImage, tags, pre
 					<p class="mb-4.5 max-w-[32em] text-lg leading-[1.45] text-mute italic md:text-2xl">
 						{subtitle ?? description}
 					</p>
-					<div class="font-mono text-xs font-medium tracking-wider text-mute uppercase">
+					<div class="font-mono text-xs font-medium text-mute lowercase">
 						By David Soards &nbsp;/&nbsp; <FormattedDate date={pubDate} />
 						{tags?.map((tag) => (
 							<>
@@ -57,7 +57,7 @@ const { title, subtitle, description, pubDate, updatedDate, heroImage, tags, pre
 						))}
 					</div>
 					{updatedDate && (
-						<div class="mt-2 font-mono text-xs font-medium tracking-wider text-mute uppercase">
+						<div class="mt-2 font-mono text-xs font-medium text-mute lowercase">
 							Updated <FormattedDate date={updatedDate} />
 						</div>
 					)}
