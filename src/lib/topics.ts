@@ -36,6 +36,41 @@ export const topics = [
 		],
 	},
 ];
+const tagLabels: Record<string, string> = {
+	acf: 'ACF',
+	ai: 'AI',
+	caddy: 'Caddy',
+	'claude-code': 'Claude Code',
+	css: 'CSS',
+	django: 'Django',
+	docker: 'Docker',
+	figma: 'Figma',
+	formspree: 'Formspree',
+	gpu: 'GPU',
+	jev: 'Jev',
+	linux: 'Linux',
+	macos: 'macOS',
+	mysql: 'MySQL',
+	netlify: 'Netlify',
+	nginx: 'Nginx',
+	nuxt: 'Nuxt',
+	php: 'PHP',
+	pi: 'Pi',
+	postgres: 'Postgres',
+	python: 'Python',
+	radix: 'Radix',
+	react: 'React',
+	s3: 'S3',
+	svg: 'SVG',
+	tailwind: 'Tailwind',
+	typescript: 'TypeScript',
+	ux: 'UX',
+	vllm: 'vLLM',
+	vps: 'VPS',
+	vue: 'Vue',
+	wordpress: 'WordPress',
+};
+export const tagLabel = (tag: string) => tagLabels[tag] ?? tag;
 export const postTopics = (post: Post) =>
 	topics.filter((topic) => post.data.tags?.some((tag) => topic.tags.includes(tag)));
 export const postSlug = (post: Post) => post.id.replace(/\/index$/, '');

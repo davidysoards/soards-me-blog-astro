@@ -68,7 +68,7 @@ components:
 
 ## Overview
 
-A loud 90s music-magazine frame around calm, readable articles. Anton gives the nameplate and headlines their condensed shout; Literata carries the reading column; small lowercase mono labels and red duotone imagery supply the editorial accents.
+A loud 90s music-magazine frame around calm, readable articles. Anton gives the nameplate and headlines their condensed shout; Literata carries the reading column; small sentence-case mono labels and red duotone imagery supply the editorial accents.
 
 Radix colors are the foundation.
 
@@ -97,7 +97,7 @@ Astro's local Fonts API (`astro.config.mjs`) serves the woff2 files in `src/asse
 - **Fitted post titles:** on desktop beside a hero image, size is `clamp(40px, 84cqi / sqrt(title length), 96px)` against the text column, so any title lands near the image's height.
 - **Section heads:** Anton `text-4xl md:text-5xl`, `leading-none`. Card heads `text-3xl`. Inside-this-issue lines `text-xl`. Article h2 34px (28px mobile), h3 1.5em, h4 1.25em.
 - **Body:** Literata, mauve-11, `max-w-[65ch]`; bold and headings in mauve-12. Deks are italic `text-lg md:text-2xl`. Editor's letter 15px.
-- **Labels:** mono at weight 500, lowercase like the headlines, with no added tracking; all-caps is the generic AI label look. Only the home subtitle bar stays uppercase, bold with `tracking-wider`, as print chrome. Code stays 400; code-block language labels are 11px; cover-line meta is 11px.
+- **Labels:** mono at weight 500 in sentence or title case as written, with no added tracking; all-caps is the generic AI label look. Only the home subtitle bar stays uppercase, bold with `tracking-wider`, as print chrome. Header nav links are semibold. Code stays 400; code-block language labels are 11px; cover-line meta is 11px.
 
 **The Weight-500 Rule.** System mono has static weights, so 450 renders as 500. Use 500 for labels and match icon strokes to it (1.5 on a 24px grid).
 
@@ -131,7 +131,7 @@ Square corners for images, frames, bars and filters. Exceptions: inline code (3p
 Style with Tailwind utilities directly. Prefer standard utilities (numeric spacing, aspect fractions, built-in variants); use arbitrary values only for bespoke measurements. Custom CSS is limited to duotones and Markdown/MDX output (`.prose-c`).
 
 - **Duotone:** grayscale image multiplied over red-9 with a 5px halftone dot screen (screen-blended over mauve-1 and tinted red in dark mode). Reveals the original color on hover or keyboard focus.
-- **Kicker:** red-11 `////` followed by a mono label, e.g. `//// feature / ai`. The `////` and `#` marks are spans in accent-text.
+- **Kicker:** red-11 `////` followed by a mono label, e.g. `//// Feature / AI`. The `////` and `#` marks are spans in accent-text. Visible tags use `tagLabel` (`src/lib/topics.ts`) for proper casing; slugs, URLs and hashtags stay lowercase.
 - **Topic filter:** All, AI, Design, Front-end, Infra. 1px ink outline; hover inverts to ink; active is red-9 with white bold text. JavaScript filters the homepage; static topic archives work without it.
 - **Editor's letter:** 2px ink frame, red mono label, Anton drop cap in red-9, two text columns at `lg`.
 - **Previous/next:** 1px rule frame; hover fills red-9 with white text.

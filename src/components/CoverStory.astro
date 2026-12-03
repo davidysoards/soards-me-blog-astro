@@ -1,6 +1,5 @@
 ---
-import type { Post } from '../lib/topics';
-import { postUrl } from '../lib/topics';
+import { postUrl, tagLabel, type Post } from '../lib/topics';
 import Duotone from './Duotone.astro';
 import Headline from './Headline.astro';
 import FormattedDate from './FormattedDate.astro';
@@ -19,7 +18,7 @@ const url = postUrl(post);
 		</a>
 	)}
 	<div>
-		<div class="font-mono text-xs font-medium text-mute lowercase">
+		<div class="font-mono text-xs font-medium text-mute">
 			<span class="text-accent-text">////</span> Cover story &nbsp;/&nbsp;{' '}
 			<FormattedDate date={post.data.pubDate} />
 		</div>
@@ -29,8 +28,8 @@ const url = postUrl(post);
 			</a>
 		</h2>
 		<p class="mb-4 max-w-[34em] text-lg leading-normal md:text-xl">{post.data.description}</p>
-		<div class="font-mono text-xs font-medium text-mute lowercase">
-			Filed under: {post.data.tags?.join(' // ')}
+		<div class="font-mono text-xs font-medium text-mute">
+			Filed under: {post.data.tags?.map(tagLabel).join(' // ')}
 		</div>
 		<EditorsLetter />
 	</div>

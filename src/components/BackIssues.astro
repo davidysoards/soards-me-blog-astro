@@ -1,5 +1,5 @@
 ---
-import { postTopics, postUrl, type Post } from '../lib/topics';
+import { postTopics, postUrl, tagLabel, type Post } from '../lib/topics';
 interface Props {
 	posts: Post[];
 }
@@ -16,14 +16,14 @@ const { posts } = Astro.props;
 				.join(',')}
 		>
 			<time
-				class="font-mono text-xs font-medium text-mute lowercase group-hover:text-accent-text"
+				class="font-mono text-xs font-medium text-mute group-hover:text-accent-text"
 				datetime={post.data.pubDate.toISOString()}
 			>
 				{post.data.pubDate.toISOString().slice(0, 7).replace('-', '.')}
 			</time>
 			<span>{post.data.title}</span>
-			<span class="hidden font-mono text-xs font-medium text-mute lowercase group-hover:text-accent-text md:inline">
-				{post.data.tags?.[0]}
+			<span class="hidden font-mono text-xs font-medium text-mute group-hover:text-accent-text md:inline">
+				{post.data.tags?.[0] && tagLabel(post.data.tags[0])}
 			</span>
 		</a>
 	))}

@@ -1,5 +1,5 @@
 ---
-import type { Post } from '../lib/topics';
+import { tagLabel, type Post } from '../lib/topics';
 import FormattedDate from '../components/FormattedDate.astro';
 import BaseLayout from './BaseLayout.astro';
 import Duotone from '../components/Duotone.astro';
@@ -27,9 +27,9 @@ const { title, subtitle, description, pubDate, updatedDate, heroImage, tags, pre
 				]}
 			>
 				<div class="@container flex flex-col">
-					<div class="font-mono text-xs font-medium text-mute lowercase">
+					<div class="font-mono text-xs font-medium text-mute">
 						<span class="text-accent-text">////</span> Feature{' '}
-						{tags?.[0] && <> &nbsp;/&nbsp; {tags[0]}</>}
+						{tags?.[0] && <> &nbsp;/&nbsp; {tagLabel(tags[0])}</>}
 					</div>
 					<h1
 						class:list={[
@@ -43,7 +43,7 @@ const { title, subtitle, description, pubDate, updatedDate, heroImage, tags, pre
 					<p class="mb-4.5 max-w-[32em] text-lg leading-[1.45] text-mute italic md:text-2xl">
 						{subtitle ?? description}
 					</p>
-					<div class="font-mono text-xs font-medium text-mute lowercase">
+					<div class="font-mono text-xs font-medium text-mute">
 						By David Soards &nbsp;/&nbsp; <FormattedDate date={pubDate} />
 						{tags?.map((tag) => (
 							<>
@@ -57,7 +57,7 @@ const { title, subtitle, description, pubDate, updatedDate, heroImage, tags, pre
 						))}
 					</div>
 					{updatedDate && (
-						<div class="mt-2 font-mono text-xs font-medium text-mute lowercase">
+						<div class="mt-2 font-mono text-xs font-medium text-mute">
 							Updated <FormattedDate date={updatedDate} />
 						</div>
 					)}
